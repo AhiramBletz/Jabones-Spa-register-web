@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concurso Jabones SPA - Registro Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- ESTILOS GENERALES Y FONDO DINÁMICO --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            /* Fondo de jabones artesanales (imagen de alta calidad de Unsplash) */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                              url('https://images.unsplash.com/photo-1607006401395-5d55b0a7c493?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- CONTENEDOR EFECTO CRISTAL (GLASSMORPHISM) --- */
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .container:hover { transform: translateY(-5px); }
+
+        /* --- TÍTULO --- */
+        h2 {
+            text-align: center;
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #2ecc71;
+            padding-bottom: 15px;
+        }
+        
+        h2 i { color: #2ecc71; margin-right: 10px; }
+
+        /* --- GRUPOS DE ENTRADA DINÁMICOS --- */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        input::placeholder { color: rgba(255, 255, 255, 0.5); }
+        
+        /* Efecto al enfocar el campo */
+        input:focus, select:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #2ecc71;
+            box-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+        }
+        
+        input:focus + i, select:focus + i { color: #2ecc71; }
+
+        /* Estilo especial para el selector */
+        select { appearance: none; cursor: pointer; }
+        select option { background: #1a1a1a; color: #fff; }
+
+        /* --- BOTONES ELEGANTES Y ANIMADOS --- */
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-clear {
+            background: rgba(231, 76, 60, 0.8);
+            color: white;
+            border: 1px solid rgba(231, 76, 60, 0.5);
+        }
+        
+        .btn-clear:hover { background: #e74c3c; box-shadow: 0 0 15px rgba(231, 76, 60, 0.6); }
+
+        .btn-send {
+            background: rgba(46, 204, 113, 0.8);
+            color: white;
+            border: 1px solid rgba(46, 204, 113, 0.5);
+        }
+        
+        .btn-send:hover { background: #2ecc71; box-shadow: 0 0 15px rgba(46, 204, 113, 0.6); }
+
+        /* Iconos en los botones */
+        button i { font-size: 1.1rem; }
+
+        /* --- NOTIFICACIÓN FLOTANTE (REEMPLAZA AL ALERT) --- */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <form id="concursoForm">
+        <h2><i class="fas fa-soap"></i> JABONES SPA</h2>
+        
+        <div class="input-group"><i class="fas fa-id-card"></i><input type="text" id="dni" placeholder="DNI" required pattern="[0-9]{8}" title="8 dígitos"></div>
+        <div class="input-group"><i class="fas fa-user"></i><input type="text" id="nombre" placeholder="Nombre completo" required></div>
+        <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="correo" placeholder="Correo electrónico" required></div>
+        <div class="input-group"><i class="fas fa-phone"></i><input type="tel" id="celular" placeholder="Celular (ej. 912345678)" required pattern="[0-9]{9}"></div>
+        <div class="input-group"><i class="fas fa-barcode"></i><input type="text" id="sn" placeholder="Número de Serie (S/N)"></div>
+        
+        <div class="input-group">
+            <i class="fas fa-map-marker-alt"></i>
+            <select id="departamento" required>
+                <option value="" disabled selected>Selecciona Departamento</option>
+                <option value="Lima">Lima</option>
+                <option value="Arequipa">Arequipa</option>
+                <option value="Cusco">Cusco</option>
+            </select>
+        </div>
+
+        <div class="buttons">
+            <button type="button" id="btnLimpiar" class="btn-clear"><i class="fas fa-trash-alt"></i> LIMPIAR</button>
+            <button type="submit" class="btn-send"><i class="fas fa-paper-plane"></i> ENVIAR</button>
+        </div>
+    </form>
+</div>
+
+<div class="notification" id="notification">¡Registro completado con éxito!</div>
+
+<script>
+    // --- LÓGICA JAVASCRIPT DINÁMICA ---
+    const form = document.getElementById('concursoForm');
+    const notification = document.getElementById('notification');
+
+    // Botón Limpiar con confirmación elegante
+    document.getElementById('btnLimpiar').addEventListener('click', () => {
+        if(confirm("¿Estás seguro de que deseas borrar todos los datos ingresados?")) {
+            form.reset();
+        }
+    });
+
+    // Envío del formulario
+    form.addEventListener('submit', (e) => {
+        e.preventDefault(); // Evitar recarga de página
+
+        // Captura de datos (simulación de C.C y C.C.O)
+        const email = document.getElementById('correo').value;
+        const nombre = document.getElementById('nombre').value;
+        const correoConcurso = "ucuro@senati.pe"; // El CCO de la pizarra
+
+        console.log("Enviando JSON al ESP32 (simulado)...", { nombre, email, cco: correoConcurso });
+
+        // Simulación de envío de correos (CC y CCO)
+        alert(`¡Registro Exitoso! \n\nSe ha enviado un correo de confirmación a: ${email} \nSe envió una Copia Oculta (CCO) a: ${correoConcurso}`);
+
+        // Mostrar notificación flotante
+        notification.style.display = 'block';
+        setTimeout(() => { notification.style.display = 'none'; }, 4000); // Desaparece en 4 seg.
+
+        form.reset(); // Reiniciar formulario
+    });
+</script>
+
+</body>
+</html>
