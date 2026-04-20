@@ -161,30 +161,53 @@
 <body>
 
 <div class="container">
-    <form id="concursoForm">
-        <h2><i class="fas fa-soap"></i> JABONES SPA</h2>
-        
-        <div class="input-group"><i class="fas fa-id-card"></i><input type="text" id="dni" placeholder="DNI" required pattern="[0-9]{8}" title="8 dígitos"></div>
-        <div class="input-group"><i class="fas fa-user"></i><input type="text" id="nombre" placeholder="Nombre completo" required></div>
-        <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="correo" placeholder="Correo electrónico" required></div>
-        <div class="input-group"><i class="fas fa-phone"></i><input type="tel" id="celular" placeholder="Celular (ej. 912345678)" required pattern="[0-9]{9}"></div>
-        <div class="input-group"><i class="fas fa-barcode"></i><input type="text" id="sn" placeholder="Número de Serie (S/N)"></div>
-        
-        <div class="input-group">
-            <i class="fas fa-map-marker-alt"></i>
-            <select id="departamento" required>
-                <option value="" disabled selected>Selecciona Departamento</option>
-                <option value="Lima">Lima</option>
-                <option value="Arequipa">Arequipa</option>
-                <option value="Cusco">Cusco</option>
-            </select>
-        </div>
+    <form id="concursoForm" action="enviar_contacto.php" method="POST">
+    <h2><i class="fas fa-soap"></i> JABONES SPA</h2>
 
-        <div class="buttons">
-            <button type="button" id="btnLimpiar" class="btn-clear"><i class="fas fa-trash-alt"></i> LIMPIAR</button>
-            <button type="submit" class="btn-send"><i class="fas fa-paper-plane"></i> ENVIAR</button>
-        </div>
-    </form>
+    <div class="input-group">
+        <i class="fas fa-id-card"></i>
+        <input type="text" id="dni" name="dni" placeholder="DNI" required pattern="[0-9]{8}">
+    </div>
+
+    <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre completo" required>
+    </div>
+
+    <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="correo" name="correo" placeholder="Correo electrónico" required>
+    </div>
+
+    <div class="input-group">
+        <i class="fas fa-phone"></i>
+        <input type="tel" id="celular" name="celular" placeholder="Celular (ej. 912345678)" required>
+    </div>
+
+    <div class="input-group">
+        <i class="fas fa-barcode"></i>
+        <input type="text" id="sn" name="detalle" placeholder="Número de Serie (S/N)" required>
+    </div>
+
+    <div class="input-group">
+        <i class="fas fa-map-marker-alt"></i>
+        <select id="departamento" name="asunto" required>
+            <option value="" disabled selected>Selecciona Departamento</option>
+            <option value="Lima">Lima</option>
+            <option value="Arequipa">Arequipa</option>
+            <option value="Cusco">Cusco</option>
+        </select>
+    </div>
+
+    <div class="buttons">
+        <button type="button" id="btnLimpiar" class="btn-clear">
+            <i class="fas fa-trash-alt"></i> LIMPIAR
+        </button>
+        <button type="submit" class="btn-send">
+            <i class="fas fa-paper-plane"></i> ENVIAR
+        </button>
+    </div>
+</form>
 </div>
 
 <div class="notification" id="notification">¡Registro completado con éxito!</div>
